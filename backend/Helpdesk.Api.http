@@ -1,0 +1,45 @@
+﻿@host = https://localhost:5001
+@user = ana@empresa.cl
+
+### Listar
+GET {{host}}/api/tickets?status=Open&priority=High&q=dashboard&page=1&pageSize=10&sortBy=createdAt&sortDir=desc
+X-User: {{user}}
+
+### Crear
+POST {{host}}/api/tickets
+Content-Type: application/json
+X-User: {{user}}
+
+{
+  "title": "Falla en el envio de correos",
+  "description": "Los correos de notificacion no llegan desde ayer.",
+  "priority": "High"
+}
+
+### Detalle
+GET {{host}}/api/tickets/REEMPLAZAR-GUID
+X-User: {{user}}
+
+### Cambiar estado valido (Open -> InProgress)
+PATCH {{host}}/api/tickets/REEMPLAZAR-GUID/status
+Content-Type: application/json
+X-User: {{user}}
+
+{ "status": "InProgress" }
+
+### Cambiar estado invalido (Open -> Closed) => 409
+PATCH {{host}}/api/tickets/REEMPLAZAR-GUID/status
+Content-Type: application/json
+X-User: {{user}}
+
+{ "status": "Closed" }
+
+### Comentar
+POST {{host}}/api/tickets/REEMPLAZAR-GUID/comments
+Content-Type: application/json
+X-User: {{user}}
+
+{ "text": "Escalado al equipo de infraestructura." }
+
+### Sin X-User => 401
+GET {{host}}/api/tickets

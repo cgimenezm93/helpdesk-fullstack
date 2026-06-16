@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+*.user
+
+# Node / Vite
+node_modules/
+dist/
+.env
+
+# IDE
+.vs/
+.idea/
+.vscode/

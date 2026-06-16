@@ -1,0 +1,53 @@
+﻿# Helpdesk - Examen Tecnico Fullstack (.NET 8 + React)
+
+Solucion completa: API REST en capas, SPA React + TS, scripts SQL y documentacion.
+
+## Estructura del repositorio
+```
+/backend   API REST .NET 8 (Clean Architecture, tests xUnit)
+/frontend  SPA React + TypeScript + Vite
+/db        DDL + consultas + performance (SQL Server)
+/docs      Decisiones, ADRs, caso de analisis, notas de front/back
+```
+
+## Requisitos
+- .NET 8 SDK
+- Node 18+
+- (Opcional) SQL Server para la seccion /db; el backend usa EF InMemory por defecto.
+
+## Ejecutar el backend
+```bash
+cd backend
+dotnet restore
+dotnet run --project src/Helpdesk.Api
+# Swagger en https://localhost:5001/swagger
+dotnet test   # corre los tests
+```
+Todos los endpoints /api/** requieren el header X-User (stub de auth). Ej: X-User: carls.gimenez@empresa.cl.
+
+## Ejecutar el frontend
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev   # http://localhost:5173
+```
+Ajustar el puerto del backend en frontend/vite.config.ts (proxy /api).
+
+## Endpoints principales
+| Metodo | Ruta | Descripcion |
+|---|---|---|
+| GET | /api/tickets?status=&priority=&q=&page=&pageSize=&sortBy=&sortDir= | Listado con filtro/busqueda/orden/paginacion |
+| GET | /api/tickets/{id} | Detalle + comentarios |
+| POST | /api/tickets | Crear |
+| PUT | /api/tickets/{id} | Actualizar |
+| PATCH | /api/tickets/{id}/status | Cambiar estado (valida transicion) |
+| GET | /api/tickets/{id}/comments | Comentarios |
+| POST | /api/tickets/{id}/comments | Agregar comentario |
+
+Errores consistentes (ProblemDetails): 400 / 401 / 404 / 409 / 500.
+
+## Documentacion
+- /docs/backend-decisions.md
+- /docs/frontend-notes.md
+- /docs/analysis-case.md y /docs/adr/
